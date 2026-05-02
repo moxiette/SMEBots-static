@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Subject Matter Expert bots for knowledge workers. Spend less time on busy work. More time on work that matters.">
+  <title>SMEBots. Bots that do the busy work</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#/" class="logo">SME<span class="logo-accent">Bots</span></a>
+      <nav class="nav-links">
+        <a href="#/" class="nav-link">Bots</a>
+        <a href="#/how" class="nav-link">How it works</a>
+        <button id="api-key-btn" class="api-key-badge api-key-badge-unset">
+          <span class="key-icon">&#x1F511;</span>
+          <span id="api-key-btn-label">Set API key</span>
+        </button>
+        <a href="#/tpm" class="btn btn-primary btn-sm">Try a bot</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Application root. JS renders into this element based on hash route. -->
+  <main id="app"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo">SME<span class="logo-accent">Bots</span></span>
+          <p class="footer-tagline">
+            AI bots that handle the busy work so you can do the work that
+            matters. Subject Matter Expert bots for knowledge workers.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Bots</h3>
+          <ul class="footer-list">
+            <li><a href="#/" class="footer-link">All bots</a></li>
+            <li><a href="#/tpm" class="footer-link">TPM Bot</a></li>
+            <li><a href="#/pm" class="footer-link">PM Bot</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="footer-year"></span> SMEBots. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- API key modal (hidden until invoked) -->
+  <div id="api-key-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      <div class="modal-icon-row">
+        <div class="modal-icon"><span>&#x1F511;</span></div>
+        <h2 class="modal-title">Anthropic API key</h2>
+      </div>
+      <p class="modal-text">
+        SMEBots runs entirely in your browser. There is no backend.
+        Generation calls go directly from this page to Anthropic using a
+        key you provide. The key is stored only in your browser&apos;s
+        local storage and never leaves your machine.
+      </p>
+      <div class="info-banner">
+        <strong>Where to get a key.</strong>
+        Sign in at
+        <a href="https://console.anthropic.com/" target="_blank" rel="noreferrer">console.anthropic.com</a>
+        then API Keys then Create Key. Anthropic charges your account per
+        request, typically pennies per generation.
+      </div>
+      <label class="form-label">
+        <span class="form-label-text">Paste your key</span>
+        <input
+          type="password"
+          id="api-key-input"
+          placeholder="sk-ant-..."
+          class="form-input form-input-mono"
+          autocomplete="off"
+        />
+      </label>
+      <div class="form-row" style="margin-top:0.5rem;">
+        <label class="checkbox-label">
+          <input type="checkbox" id="api-key-remember" checked />
+          <span>Remember on this device</span>
+        </label>
+      </div>
+      <p id="api-key-error" class="form-error" hidden></p>
+
+      <details class="advanced-details">
+        <summary>Advanced: API endpoint</summary>
+        <p class="advanced-text">
+          Default is Anthropic&apos;s public API. If your organization
+          provides an internal Claude proxy or gateway, paste its base URL
+          here. Use only if you know what you are doing.
+        </p>
+        <input
+          type="text"
+          id="api-endpoint-input"
+          placeholder="https://api.anthropic.com"
+          class="form-input form-input-mono"
+        />
+      </details>
+
+      <div class="modal-actions">
+        <button id="api-key-clear" class="btn-text" hidden>Forget my saved key</button>
+        <div class="modal-actions-right">
+          <button class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button id="api-key-save" class="btn btn-primary">Save key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
